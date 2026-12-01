@@ -398,4 +398,96 @@ i:hover { // 'i' is the github logo
   }
 }
 
- 
+// -- Highlights Page: photo gallery -- //
+
+.highlight-section {
+  background-color: #082B1C;
+  border: 1px solid #f1efc8;
+  padding: 1.75rem 1.75rem 1.25rem 1.75rem;
+  margin: 1.5rem 0 2.5rem 0;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+
+  p {
+    margin: 0;
+  }
+}
+
+.highlight-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;       // keeps all three photos the same size
+  object-fit: cover;         // crops instead of stretching
+  border: 2px solid #f1efc8;
+  border-radius: 4px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
+  }
+}
+
+.highlight-date {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  text-align: center;
+  color: #eeebbb;
+  margin: 1.25rem 0 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(241, 239, 200, 0.4);
+}
+
+.highlight-caption {
+  font-family: "Playfair Display", serif;
+  text-align: center;
+  font-size: 1.05rem;
+  margin: 1.25rem 0 0 0;
+  color: #f1efc8;
+}
+
+@media (max-width: 767.98px) {
+  .photo-grid {
+    grid-template-columns: 1fr;   // one photo per row on phones
+  }
+}
+
+.highlight-section {
+  background-color: #082B1C;
+  border: 1px solid #f1efc8;
+  padding: 1.75rem 1.75rem 1.25rem 1.75rem;
+  margin: 1.5rem 0 2.5rem 0;
+  position: relative;      // anchors the corner flowers to this frame
+  overflow: visible;       // lets flowers hang over the edge
+}
+
+// Corner flowers inside the highlights frame
+.highlight-section .corner-img-top-left {
+  top: 0;
+  left: 10px;
+  transform: translate(-50%, -50%);
+}
+
+.highlight-section .corner-img-top-right {
+  top: 0;
+  right: 25px;
+  transform: translate(50%, -50%);
+}
+
+.highlight-section .corner-img-bottom-right {
+  bottom: 0;
+  right: 25px;
+  transform: translate(50%, 50%);
+}
+
+.highlight-section .corner-img-bottom-left {
+  bottom: 0;
+  left: 10px;
+  transform: translate(-50%, 50%);
+}
